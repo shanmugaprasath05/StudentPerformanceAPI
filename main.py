@@ -11,6 +11,19 @@ load_dotenv()
 # Create FastAPI application
 app = FastAPI()
 
+def get_db_connection():
+    return mysql.connector.connect(
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME"),
+        port=int(os.getenv("DB_PORT", "4000")),
+        ssl_ca="isrgrootx1.pem",
+        ssl_verify_cert=True,
+        ssl_verify_identity=True
+    )
+
+
 # GET API: Retrieve all students
 @app.get("/students")
 def get_students():
@@ -20,12 +33,7 @@ def get_students():
 
     try:
         # Connect to MySQL
-        connection = mysql.connector.connect(
-            host=os.getenv("DB_HOST"),
-            user=os.getenv("DB_USER"),
-            password=os.getenv("DB_PASSWORD"),
-            database=os.getenv("DB_NAME")
-        )
+        connection = get_db_connection()
 
         # Create cursor
         cursor = connection.cursor(dictionary=True)
@@ -78,12 +86,7 @@ def get_student(student_id: int):
 
     try:
         # Connect to MySQL
-        connection = mysql.connector.connect(
-            host=os.getenv("DB_HOST"),
-            user=os.getenv("DB_USER"),
-            password=os.getenv("DB_PASSWORD"),
-            database=os.getenv("DB_NAME")
-        )
+        connection = get_db_connection()
 
         # Create cursor
         cursor = connection.cursor(dictionary=True)
@@ -145,12 +148,7 @@ def add_student(student: StudentCreate):
     cursor = None
 
     try:
-        connection = mysql.connector.connect(
-            host=os.getenv("DB_HOST"),
-            user=os.getenv("DB_USER"),
-            password=os.getenv("DB_PASSWORD"),
-            database=os.getenv("DB_NAME")
-        )
+        connection = get_db_connection()
 
         cursor = connection.cursor()
 
@@ -206,12 +204,7 @@ def update_student(student_id: int, student: StudentCreate):
     cursor = None
 
     try:
-        connection = mysql.connector.connect(
-            host=os.getenv("DB_HOST"),
-            user=os.getenv("DB_USER"),
-            password=os.getenv("DB_PASSWORD"),
-            database=os.getenv("DB_NAME")
-        )
+        connection = get_db_connection()
 
         cursor = connection.cursor()
 
@@ -285,12 +278,7 @@ def delete_student(student_id: int):
     cursor = None
 
     try:
-        connection = mysql.connector.connect(
-            host=os.getenv("DB_HOST"),
-            user=os.getenv("DB_USER"),
-            password=os.getenv("DB_PASSWORD"),
-            database=os.getenv("DB_NAME")
-        )
+        connection = get_db_connection()
 
         cursor = connection.cursor()
 

@@ -11,6 +11,14 @@ load_dotenv()
 # Create FastAPI application
 app = FastAPI()
 
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to Student Performance Management API",
+        "docs": "/docs",
+        "students": "/students"
+    }
+
 def get_db_connection():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
@@ -325,4 +333,5 @@ def delete_student(student_id: int):
 
         if connection and connection.is_connected():
             connection.close()
+    
     
